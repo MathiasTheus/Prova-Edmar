@@ -1,11 +1,13 @@
 class User:
-    def __init___(self, username, password):
+    # ⚠️ CORRIGIDO: Agora tem apenas dois underscores (__)
+    def __init__(self, username, password): 
         self.username = username
         self.password = password
 
 class UserModel:
     def __init__(self):
-        self.users = {}
+        # Usuários armazenados temporariamente em memória
+        self.users = {} 
 
     def addUser(self, username, password):
         self.users[username] = User(username, password)
@@ -19,11 +21,9 @@ class UserController:
         self.model = model
 
     def register(self, username, password):
+        # Operação silenciosa de registro
         self.model.addUser(username, password)
-        print(f"Usuário {username} registrado!")
-
-    def login(self, username, password):
-        if self.model.authenticate(username, password):
-            print("Login realizado com sucesso!")
-        else:
-            print("Falha no Login. Usuário ou senha incorretos.")
+        
+    def login_check(self, username, password):
+        """Método usado pela GUI para checar o login."""
+        return self.model.authenticate(username, password)
